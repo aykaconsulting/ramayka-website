@@ -70,3 +70,31 @@ footer{padding:28px 0 96px}.under footer{background:#0a0a0b}
 #ramclad .pro{aspect-ratio:780/1535;height:auto;object-fit:cover;object-position:top;width:min(262px,74%)}
 .hero .kick{font-size:10.5px}
 @media (max-height:740px){.scene.hero .bg{height:40vh;height:40svh}.scene.hero .wrap{padding-top:calc(40svh - 60px)}}
+
+/* same backdrop as the computer: one fixed scene that cross-fades behind the words */
+#stage{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:#0a0a0b}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity 1s cubic-bezier(.4,0,.2,1)}.layer.on{opacity:1}
+.layer .bg{position:absolute;inset:56px 0 auto;height:72vh;height:72svh;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000)}
+.layer .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.95);object-position:62% 50%;transform:scale(1.06);transition:transform 1.8s cubic-bezier(.2,.6,.2,1)}.layer.on .bg img{transform:none}
+.layer[data-id=hero] .bg img{object-position:66% 50%}.layer[data-id=federal] .bg img{object-position:66% 50%}.layer[data-id=construction] .bg img{object-position:40% 50%}.layer[data-id=services] .bg img{object-position:28% 50%}.layer[data-id=supply] .bg img{object-position:28% 50%}.layer[data-id=process] .bg img{object-position:74% 50%}
+.layer.rcl .bg{height:auto;-webkit-mask-image:linear-gradient(#0000,#000 8%,#000 70%,#0000);mask-image:linear-gradient(#0000,#000 8%,#000 70%,#0000)}
+.layer.rcl .bg img{width:146%;height:auto;margin-left:-13%;transform:none;filter:none}
+.scene,.scene.tall{display:block;min-height:100vh;min-height:100svh;padding:38vh 0 0;padding:38svh 0 0}
+#ramclad{padding:40vh 0 30px;padding:40svh 0 30px;border:0;background:none}
+#partners{padding:38vh 0 30px;padding:38svh 0 30px}
+#contact{padding:38vh 0 36px;padding:38svh 0 36px;border:0;background:none}
+.scene .wrap,#partners>.wrap,#contact>.wrap{width:100%;margin:0;padding:56px 20px 34px;background:linear-gradient(#0a0a0b00,#0a0a0bc7 110px,#0a0a0bc7 calc(100% - 80px),#0a0a0b00)}
+#ramclad .rcg{width:100%;padding:36px 20px 0;background:linear-gradient(#0a0a0b00,#0a0a0bd9 100px,#0a0a0bd9 calc(100% - 80px),#0a0a0b00)}
+.scene.hero{display:flex;min-height:100vh;min-height:100svh;padding:60px 0 0}
+.scene.hero .wrap{padding:calc(52vh - 70px) 20px 22px;padding:calc(52svh - 70px) 20px 22px;background:none}
+@media (max-height:740px){.scene.hero .wrap{padding-top:calc(40vh - 60px);padding-top:calc(40svh - 60px)}}
+.strip{background:#0a0a0bcc}
+h1,h2,.lede,.kick{text-shadow:0 1px 14px #000,0 0 3px #000}
+.col .list li,.steps,.tabs,#ramclad .role .list,.under .card,form{background:#121114d9}
+.steps i{background:#121114}
+.under.city{background:none}.under footer{background:#0a0a0be6}
+@media(prefers-reduced-motion:reduce){.layer,.layer .bg img{transition:none}}
+.scene.hero .wrap{background:linear-gradient(#0a0a0b00 calc(52svh - 150px),#0a0a0bb3 calc(52svh - 70px),#0a0a0b99 80%,#0a0a0b00)}
+.scene .wrap,#partners>.wrap,#contact>.wrap{background:linear-gradient(#0a0a0b00,#0a0a0bc7 76px,#0a0a0bc7 calc(100% - 80px),#0a0a0b00)}
+.scene.hero .wrap{background:linear-gradient(#0a0a0b00 calc(52svh - 150px),#0a0a0bb3 calc(52svh - 70px),#0a0a0b99 80%,#0a0a0b00)}
+.layer[data-id=process] .bg img{object-position:36% 50%}
