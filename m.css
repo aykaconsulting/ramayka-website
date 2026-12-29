@@ -1,0 +1,72 @@
+/* Phone design. Loaded only at 860px and below, so desktop is untouched. */
+html{scroll-padding-top:60px}body{font-size:16px;line-height:1.55;overflow-x:clip}
+.wrap,.rcg .rcp{}.wrap{width:calc(100% - 40px)}
+.js .rv{transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}.js .rv.in{transform:none}
+/* header and menu */
+header,header.on{height:60px;padding:0 12px 0 20px;background:#0a0a0b;box-shadow:0 1px 0 #ffffff14}
+.logo{font-size:15px}.logo svg{width:20px;height:20px}
+nav{height:calc(100vh - 60px);height:calc(100dvh - 60px);overflow:auto;padding:8px 24px 24px;box-shadow:none}
+nav a{padding:15px 0;font-size:21px;font-weight:700}
+/* hero: one full screen photo, words at the bottom */
+.scene.hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;min-height:100svh;padding:60px 0 0}
+.scene.hero .bg{position:absolute;inset:60px 0 0;height:auto;aspect-ratio:auto}
+.scene.hero .bg img{object-position:66% 50%}
+.scene.hero .bg:after{background:linear-gradient(#0a0a0b00 18%,#0a0a0bb8 46%,#0a0a0bf2 68%,#0a0a0b)}
+.scene.hero .wrap{margin:0 auto;padding:190px 0 22px}
+.hero h1{font-size:clamp(34px,10vw,44px);line-height:1.04}.hero .lede{margin-top:14px;font-size:16px}
+.hero .row{margin-top:22px;gap:10px}.row .btn{flex:1 1 100%}
+.btn{border-radius:10px;padding:15px 20px}
+.strip{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:8px 16px;padding:16px 20px 20px;background:#0a0a0b;font-size:13px}
+/* every chapter: photo, headline over its lower edge, then cards */
+.scene{display:block;padding:0 0 28px}
+.scene .bg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:5/4;overflow:hidden}
+.scene .bg:after{background:linear-gradient(#0a0a0b 0,#0a0a0b00 14%,#0a0a0b00 50%,#0a0a0bcc 82%,#0a0a0b)}
+.scene .wrap{margin:-58px auto 0}
+.col,.flip .col{max-width:none;margin:0}
+.kick{font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;gap:10px}.kick:before{width:22px}
+h2{font-size:clamp(28px,8vw,36px);line-height:1.08}
+.lede{margin-top:12px;font-size:16px}
+.col .list{margin-top:20px;display:grid;gap:10px}
+.col .list li,.steps{background:#141316;border:1px solid #ffffff17;border-radius:12px}
+.col .list li{border-left:3px solid #ff6a13;padding:13px 16px}
+.list b,.steps b{font-size:16px}.list span,.steps span{font-size:14px;line-height:1.45}
+.list+.btn{display:block;margin-top:14px}
+.steps{margin-top:20px;padding:18px 16px 2px}.steps li{gap:14px;padding-bottom:18px}.steps i{flex-basis:32px;height:32px;font-size:14px;background:#141316}.steps li:not(:last-child):before{left:16px;top:32px}
+/* RamClad: title, the screen, then one side at a time */
+#ramclad{display:block;min-height:0;padding:40px 0 44px;border-top:1px solid #ffffff14}
+#ramclad .rcg{width:calc(100% - 40px);margin:0 auto;display:flex;flex-direction:column;align-items:stretch;gap:0}
+#ramclad .rcp{display:contents}
+.rcp>.kick{order:1}.rcp>h2{order:2;font-size:clamp(28px,8vw,36px)}.rcp>.lede{order:3}
+#ramclad .pro{order:4;width:min(270px,76%);margin:26px auto;border:6px solid #222226;border-radius:30px}
+.tabs{order:5;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#141316;border:1px solid #ffffff17;border-radius:12px}
+.tabs button{font:700 14px Archivo,system-ui,sans-serif;color:#cfcac3;background:0;border:0;border-radius:9px;padding:12px 6px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#ff6a13;color:#120802}
+#ramclad .roles{order:6;display:block;border:0;margin-top:16px;padding:0}
+.roles.tabbed .role{display:none}.roles.tabbed .role.on{display:block}
+.roles h3{display:none}.role p{font-size:14px}.role p.for{font-size:15px}
+#ramclad .role .list{margin-top:10px;background:#141316;border:1px solid #ffffff17;border-radius:12px;padding:0 16px}
+#ramclad .role .list li{padding:12px 0}.role .list li:first-child{border:0}.role .list b{font-size:15px}.role .list span{font-size:14px}
+#ramclad .rcp .soon{order:7;align-self:flex-start;margin-top:18px}
+/* partners and contact: same photo-then-cards pattern */
+.under>.bg{position:absolute;inset:0 0 auto;height:300px}
+.under>.bg img{position:static;width:100%;height:100%;object-fit:cover}
+.under>.bg:after{background:linear-gradient(#0a0a0b,#0a0a0b33 30%,#0a0a0bb3 70%,#0a0a0b)}
+.plain{padding:0}#partners{padding:150px 0 40px}
+.cards{gap:10px;margin-top:20px}.under .card{padding:18px;border-radius:12px;border:1px solid #ffffff17;border-left:3px solid #ff6a13;background:#141316;gap:8px}
+.card h3{font-size:19px}.card p{font-size:14px;line-height:1.45}.card a{display:block;border:1px solid #ff6a1380;border-radius:9px;text-align:center;padding:11px;margin-top:4px}
+.under.city{padding-top:0}.contact{border:0}#contact{padding:150px 0 36px;scroll-margin-top:0}
+.two{gap:20px}.mail{margin-top:18px;font-size:19px}.mail a{display:block;text-align:center;border:1px solid #ff6a13;border-radius:10px;padding:14px}
+form{background:#141316;border:1px solid #ffffff17;border-radius:14px;padding:18px 16px}input,select,textarea{border-radius:9px}
+footer{padding:28px 0 96px}.under footer{background:#0a0a0b}
+/* bottom action bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0a0a0bf2;border-top:1px solid #ffffff1f;transform:translateY(110%);transition:transform .25s ease;visibility:hidden}
+.mbar.show{transform:none;visibility:visible}.mbar .btn{flex:1;padding:13px}.mbar .btn.ghost{flex:0 0 auto;padding:13px 22px}
+.mbar .btn:hover{transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{transform:none;transition:none}}
+.scene.hero .bg{bottom:auto;height:52vh;height:52svh}
+.scene.hero .bg:after{background:linear-gradient(#0a0a0b33 0,#0a0a0b00 20%,#0a0a0b00 52%,#0a0a0bd9 82%,#0a0a0b)}
+.scene.hero .wrap{padding-top:calc(52svh - 70px)}
+.hero .kick{font-size:11px;letter-spacing:.05em}.hero .kick:before{width:16px}
+#ramclad .pro{aspect-ratio:780/1535;height:auto;object-fit:cover;object-position:top;width:min(262px,74%)}
+.hero .kick{font-size:10.5px}
+@media (max-height:740px){.scene.hero .bg{height:40vh;height:40svh}.scene.hero .wrap{padding-top:calc(40svh - 60px)}}

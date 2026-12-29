@@ -17,3 +17,17 @@ pages.forEach(s=>{const b=s.querySelector(':scope>.bg'),l=document.createElement
 let cur;const pick=()=>{const mid=innerHeight*.5;let n=pages[0];for(const s of pages)if(s.getBoundingClientRect().top<=mid)n=s;if(n!==cur){if(cur){cur.classList.remove('live');cur.layer.classList.remove('on')}n.classList.add('live');n.layer.classList.add('on');cur=n}};
 addEventListener('scroll',()=>requestAnimationFrame(pick),{passive:true});addEventListener('resize',pick);pick();
 }
+
+// Phone layout: RamClad side switch and a bottom action bar.
+if(!wide.matches){
+const roles=$('.roles'),sides=all('.roles .role'),tabs=document.createElement('div');tabs.className='tabs';
+const show=i=>{sides.forEach((s,j)=>s.classList.toggle('on',i===j));[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+['Contractors','Public works'].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>show(i);tabs.append(b)});
+roles.before(tabs);roles.classList.add('tabbed');show(0);
+const bar=document.createElement('div');bar.className='mbar';
+bar.innerHTML='<a class="btn" href="#contact">Send us a requirement</a><a class="btn ghost" href="mailto:sales@ramayka.com">Email</a>';
+document.body.append(bar);
+const mid=()=>{const r=$('#ramclad .pro').getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>innerHeight*.5};
+const place=()=>bar.classList.toggle('show',!mid()&&scrollY>innerHeight*.7&&$('#contact').getBoundingClientRect().top>innerHeight*.6&&!nav.classList.contains('open'));
+addEventListener('scroll',()=>requestAnimationFrame(place),{passive:true});menu.addEventListener('click',place);place();
+}
